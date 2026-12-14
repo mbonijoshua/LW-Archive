@@ -1,0 +1,86 @@
+﻿/* Registration page */
+
+main:has(form) {
+  max-width: 56rem;
+}
+
+main:has(form) > section {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #d3e4ff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 20, 47, 0.12);
+}
+
+main:has(form) > section > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 42rem;
+}
+
+main:has(form) > section > div:first-child h1 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #0b1c30;
+}
+
+main:has(form) > section > div:first-child p {
+  font-size: 16px;
+  line-height: 24px;
+  color: #38485d;
+}
+
+main:has(form) form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+main:has(form) form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+main:has(form) form > div:nth-child(2),
+main:has(form) form > div:nth-child(3) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+main:has(form) form > div:last-child {
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #ebf1ff;
+}
+
+main:has(form) form > div:last-child button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+main:has(form) form > div:last-child button:first-child {
+  border: 1px solid #b7c8e2;
+  background: transparent;
+  color: #0f294a;
+}
+
+main:has(form) form > div:last-child button:last-child {
+  border: 0;
+  background: #0f294a;
+  color: #ffffff;
+}
+
+
+@media (min-width: 640px) {
+  main:has(form) form > div:nth-child(2),
+  main:has(form) form > div:nth-child(3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

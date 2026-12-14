@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunday Reports — Santa Assembly | Life Word Archive</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/reports.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden bg-light-primary text-light-on-primary px-4 py-3 flex items-center justify-between border-b border-light-primary-container sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-9 h-9 object-contain shrink-0">
+        <span class="font-title text-title-md text-light-on-primary truncate">Santa Assembly</span>
+      </div>
+      <button type="button" data-action="show-dialog" data-dialog="mobile-nav" data-menu-toggle aria-label="Open navigation menu" class="w-10 h-10 rounded bg-transparent flex items-center justify-center text-light-on-primary hover:bg-light-primary-container shrink-0">
+        <span class="material-symbols-outlined text-[24px]" data-menu-icon aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Desktop Sidebar (Assembly Portal Shell) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-primary text-light-on-primary border-r border-light-primary-container">
+      <div class="p-4 border-b border-light-primary-container">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>All Assemblies</span>
+        </a>
+      </div>
+
+      <div class="p-5 border-b border-light-primary-container flex items-center gap-3">
+        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-11 h-11 object-contain shrink-0">
+        <div class="min-w-0">
+          <span class="block font-title text-title-md text-light-on-primary leading-snug">Santa Assembly</span>
+          <span class="block font-body text-body-sm text-light-on-primary-container">Santa, North-West</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 flex flex-col gap-1.5" aria-label="Assembly sections">
+        <a href="assembly.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">description</span>
+          <span>Reports</span>
+        </a>
+        <a href="photos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span>Photos</span>
+        </a>
+        <a href="videos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">video_library</span>
+          <span>Videos</span>
+        </a>
+        <a href="audios.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_music</span>
+          <span>Audios</span>
+        </a>
+      </nav>
+
+      <div class="p-5 border-t border-light-primary-container">
+        <p class="font-body text-body-sm text-light-on-primary-container">Life Word Archive</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 lg:p-8 max-w-7xl mx-auto w-full flex flex-col gap-8">
+      <header class="flex flex-col gap-2">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Sunday Service Reports</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Create a complete service summary, save it by date, and download it for sharing.</p>
+      </header>
+
+      <div id="report-status" hidden role="status" class="bg-gold-soft border border-gold-border rounded-md p-4 flex items-center gap-3">
+        <span class="material-symbols-outlined text-on-gold-soft text-[20px]" aria-hidden="true">check_circle</span>
+        <p class="font-body text-body-md text-on-gold-soft">Sunday report saved successfully.</p>
+      </div>
+
+      <dialog id="create-report-modal" aria-labelledby="create-report-title" class="w-full max-w-7xl bg-light-surface-container-lowest border border-blue-border rounded-md shadow-lg backdrop:bg-light-scrim/60">
+        <header class="create-report-dialog-header">
+          <div>
+            <h2 id="create-report-title" class="font-title text-title-lg text-light-on-surface">Create New Report</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Enter the Sunday service details and review the generated report.</p>
+          </div>
+          <button type="button" data-action="close-dialog" data-dialog="create-report-modal" aria-label="Close create report dialog" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="create-report-layout">
+        <form id="report-form" class="bg-light-surface-container-lowest border border-blue-border rounded-md p-6 shadow-sm flex flex-col gap-6">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Service Details</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Complete each field to create the final report.</p>
+          </div>
+
+          <div class="report-field-grid">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Service Date</span>
+              <input name="date" type="date" required>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Start Time</span>
+              <input name="startTime" type="time" required>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Ecclesiastic District</span>
+              <input name="district" type="text" required value="NOSO">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Assembly Name</span>
+              <input name="assembly" type="text" required value="SANTA">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Moderator</span>
+            <input name="moderator" type="text" required placeholder="e.g., Pastor Asahna">
+          </label>
+
+          <div class="report-three-grid">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Hymns</span>
+              <input name="hymns" type="number" min="0" required placeholder="5">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Prayers</span>
+              <input name="prayers" type="number" min="0" required placeholder="6">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Testimonies</span>
+              <input name="testimonies" type="number" min="0" required placeholder="2">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Testimony Details</span>
+            <input name="testimonyDetails" type="text" placeholder="e.g., 2 works">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Praises</span>
+            <textarea name="praises" rows="2" placeholder="Describe the praise session"></textarea>
+          </label>
+
+          <div class="report-field-grid">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">The Word / Topic</span>
+              <input name="wordTopic" type="text" required placeholder="e.g., Collaboration">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Teacher</span>
+              <input name="teacher" type="text" required placeholder="e.g., Pastor Asahna">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Audio Reference</span>
+            <input name="audioReference" type="text" placeholder="e.g., Refer to Audio">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Announcements</span>
+            <textarea name="announcements" rows="4" required placeholder="Enter announcements, needs, and upcoming activities"></textarea>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Weekly Program</span>
+            <textarea name="weeklyProgram" rows="4" required placeholder="Monday: Seminar&#10;Thursday: Fellowship at 4 PM&#10;Sunday: Fellowship from 9 AM"></textarea>
+          </label>
+
+          <div>
+            <p class="font-label text-label-md text-light-on-surface mb-3">Total Participants</p>
+            <div class="report-participant-grid">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Men</span>
+                <input name="men" type="number" min="0" required>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Women</span>
+                <input name="women" type="number" min="0" required>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Youths</span>
+                <input name="youths" type="number" min="0" required>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Children</span>
+                <input name="children" type="number" min="0" required>
+              </label>
+            </div>
+          </div>
+
+          <div class="report-three-grid">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Offering (frs)</span>
+              <input name="offering" type="number" min="0" required placeholder="7475">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">End Prayer</span>
+              <input name="endPrayer" type="text" required placeholder="Pastor Asahna">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">End Time</span>
+              <input name="endTime" type="time" required>
+            </label>
+          </div>
+
+          <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+            <span>Create &amp; Save Report</span>
+          </button>
+        </form>
+
+        <aside class="xl:sticky xl:top-6 bg-light-surface-container-lowest border border-blue-border rounded-md shadow-sm overflow-hidden">
+          <header class="p-5 border-b border-blue-tint flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Report Preview</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Updates as you fill the form.</p>
+            </div>
+            <span class="material-symbols-outlined text-gold text-[28px]" aria-hidden="true">article</span>
+          </header>
+          <pre id="report-summary" class="p-6 whitespace-pre-wrap break-words font-body text-body-md text-light-on-surface leading-relaxed">Complete the form to generate your Sunday service report.</pre>
+        </aside>
+        </div>
+      </dialog>
+
+      <section class="bg-light-surface-container-lowest border border-blue-border rounded-md shadow-sm overflow-hidden">
+        <header class="p-5 border-b border-blue-tint flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Saved Reports</h2>
+            <p id="saved-report-count" class="font-body text-body-sm text-light-on-surface-variant mt-1">0 reports saved</p>
+          </div>
+          <div class="saved-report-controls">
+            <button type="button" data-action="show-dialog" data-dialog="create-report-modal" class="create-report-button">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Create New Report</span>
+            </button>
+            <div class="saved-report-filters">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Search</span>
+              <input id="saved-report-search" type="search" placeholder="Search report details">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Service Date</span>
+              <input id="saved-report-date" type="date">
+            </label>
+            </div>
+          </div>
+        </header>
+        <div id="reports-list"></div>
+        <div id="empty-reports" class="p-10 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-light-secondary text-[32px]" aria-hidden="true">folder_off</span>
+          <h3 class="font-title text-title-md text-light-on-surface">No reports saved yet</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Use Create New Report to build your first Sunday service summary.</p>
+        </div>
+      </section>
+
+      <template id="report-row-template">
+        <article class="report-row">
+          <div>
+            <div>
+              <h3 data-report-title class="font-title text-title-md text-light-on-surface"></h3>
+              <p data-report-meta class="font-body text-body-sm text-light-on-surface-variant"></p>
+            </div>
+          </div>
+          <div>
+            <button type="button" data-action="open-report-preview">
+              <span>Open</span>
+            </button>
+            <button type="button" data-action="download-report">
+              <span>Download</span>
+            </button>
+          </div>
+        </article>
+      </template>
+    </main>
+  </div>
+
+  <!-- Report Preview Modal -->
+  <dialog id="preview-modal" aria-labelledby="preview-title" class="w-full max-w-2xl bg-light-surface-container-lowest border border-blue-border rounded-md shadow-lg p-6 backdrop:bg-light-scrim/60">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-blue-tint">
+      <div>
+        <h2 id="preview-title" class="font-title text-title-lg text-light-on-surface">Report Preview</h2>
+        <p id="preview-meta" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+      <button type="button" data-action="close-dialog" data-dialog="preview-modal" aria-label="Close preview" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-6">
+      <pre id="preview-summary" class="bg-light-surface-container-low border border-blue-border rounded p-6 whitespace-pre-wrap break-words font-body text-body-md text-light-on-surface leading-relaxed"></pre>
+    </div>
+    <footer class="flex items-center justify-end gap-3 pt-4 border-t border-blue-tint">
+      <button type="button" data-action="close-dialog" data-dialog="preview-modal" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-lg">
+        <span>Close</span>
+      </button>
+      <button type="button" data-action="download-preview" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span>Download</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav" aria-labelledby="mobile-nav-title" class="w-72 min-h-screen bg-light-primary text-light-on-primary p-6 m-0 backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-5 border-b border-light-primary-container">
+      <h2 id="mobile-nav-title" class="font-title text-title-lg text-light-on-primary">Santa Assembly</h2>
+      <button type="button" data-action="close-dialog" data-dialog="mobile-nav" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-light-on-primary hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="pt-4 flex flex-col gap-2">
+      <a href="../index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>All Assemblies</span>
+      </a>
+      <a href="assembly.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span>Overview</span>
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">description</span>
+        <span>Reports</span>
+      </a>
+      <a href="photos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+        <span>Photos</span>
+      </a>
+      <a href="videos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">video_library</span>
+        <span>Videos</span>
+      </a>
+      <a href="audios.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_music</span>
+        <span>Audios</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/reports.js"></script>
+</body></html>

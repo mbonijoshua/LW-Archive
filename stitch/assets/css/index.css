@@ -1,0 +1,211 @@
+﻿/* Assembly grid and cards */
+
+#assemblies-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.assembly-card-container {
+  position: relative;
+  height: 100%;
+}
+
+.assembly-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d3e4ff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 20, 47, 0.12);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.assembly-card:hover {
+  border-color: #1e4b85;
+  box-shadow: 0 4px 10px rgba(0, 20, 47, 0.14);
+}
+
+.assembly-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #c59b27;
+}
+
+.assembly-card > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.assembly-card > header img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.assembly-card > header > div {
+  min-width: 0;
+}
+
+.assembly-card > header h2 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+.assembly-card:hover > header h2 {
+  color: #1e4b85;
+}
+
+.assembly-card > header p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #38485d;
+}
+
+.assembly-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid #ebf1ff;
+}
+
+.assembly-card > div > span:first-child {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #1e4b85;
+}
+
+.assembly-card > div > span:last-child {
+  color: #c59b27;
+  font-size: 18px;
+}
+
+.assembly-card-delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9999px;
+  background: #eff4ff;
+  color: #0f294a;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.assembly-card-delete:hover,
+.assembly-card-delete:focus-visible {
+  background: #0f294a;
+  color: #ffffff;
+}
+
+.assembly-card-delete:focus-visible {
+  outline: 2px solid #c59b27;
+  outline-offset: 2px;
+}
+
+.assembly-card > header {
+  padding-right: 36px;
+}
+
+#empty-assemblies,
+#empty-photos,
+#empty-videos,
+#empty-audios,
+#empty-reports {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px;
+  background: #ffffff;
+  border: 1px solid #d3e4ff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+#empty-assemblies > div,
+#empty-photos > div,
+#empty-videos > div,
+#empty-audios > div,
+#empty-reports > div {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #eff4ff;
+}
+
+#empty-assemblies h2,
+#empty-photos h2,
+#empty-videos h2,
+#empty-audios h2,
+#empty-reports h2 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #0b1c30;
+}
+
+#empty-assemblies p,
+#empty-photos p,
+#empty-videos p,
+#empty-audios p,
+#empty-reports p {
+  max-width: 28rem;
+  font-size: 14px;
+  line-height: 20px;
+  color: #38485d;
+}
+
+#empty-assemblies a,
+#empty-photos a,
+#empty-videos a,
+#empty-audios a,
+#empty-reports a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #0f294a;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+
+@media (min-width: 640px) {
+  main:has(#assemblies-grid) > section:nth-of-type(2) { flex-direction: row; align-items: flex-end; }
+}
+
+@media (min-width: 768px) {
+  main:has(#assemblies-grid) > section:first-of-type { flex-direction: row; align-items: center; justify-content: space-between; }
+  #assemblies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  #assemblies-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

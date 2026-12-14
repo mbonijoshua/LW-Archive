@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Word Archive — Central Assemblies Dashboard</title>
+<link rel="stylesheet" href="stitch/assets/css/app.css">
+<link rel="stylesheet" href="stitch/assets/css/index.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden bg-light-primary text-light-on-primary px-4 py-3 flex items-center justify-between border-b border-light-primary-container sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-9 h-9 object-contain shrink-0">
+        <span class="font-title text-title-md text-light-on-primary">Life Word Archive</span>
+      </div>
+      <button type="button" data-action="show-dialog" data-dialog="mobile-nav" data-menu-toggle aria-label="Open navigation menu" class="w-10 h-10 rounded bg-transparent flex items-center justify-center text-light-on-primary hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[24px]" data-menu-icon aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-primary text-light-on-primary border-r border-light-primary-container">
+      <div class="p-6 border-b border-light-primary-container flex items-center gap-3.5">
+        <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-11 h-11 object-contain shrink-0">
+        <div class="min-w-0">
+          <span class="block font-title text-title-md text-light-on-primary leading-tight">Life Word</span>
+          <span class="block font-body text-body-sm text-light-on-primary-container">Archive</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 flex flex-col gap-1.5" aria-label="Main navigation">
+        <a href="index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">folder_shared</span>
+          <span>All Assemblies</span>
+        </a>
+        <a href="stitch/registration.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_business</span>
+          <span>Add My Assembly</span>
+        </a>
+      </nav>
+
+      <div class="p-5 border-t border-light-primary-container">
+        <p class="font-body text-body-sm text-light-on-primary-container">Cameroon Digital Archive</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 lg:p-8 max-w-7xl mx-auto w-full flex flex-col gap-8">
+      <!-- Welcome Section -->
+      <section class="bg-light-surface-container-lowest border border-blue-border rounded-md p-6 lg:p-8 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-2xl flex flex-col gap-2">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance">Central Assemblies Archive</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            A shared digital folder for registered assemblies across Cameroon to store, organize, and retrieve their reports, photos, videos, and audio recordings.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="stitch/registration.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">add</span>
+            <span>Add My Assembly</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Search Bar & Count -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="w-full sm:max-w-md">
+          <!-- COMPONENT: input-field-icon -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Find an Assembly</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="assembly-search" type="search" placeholder="Search by assembly name or location..." data-filter="assemblies" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+        </div>
+        <p id="assembly-count" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2 registered assemblies</p>
+      </section>
+
+      <!-- Assemblies Grid -->
+      <section aria-label="Registered assemblies">
+        <div id="assemblies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1 -->
+          <div data-assembly-id="santa-assembly" class="assembly-card-container">
+          <a href="stitch/assembly.html" data-assembly="santa assembly santa north-west region" class="assembly-card group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-5 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <header class="flex items-center gap-3.5">
+              <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-secondary">Santa Assembly</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-[15px] text-gold" aria-hidden="true">location_on</span>
+                  <span>Santa, North-West Region</span>
+                </p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Assembly Portal</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+          <button type="button" data-action="delete-assembly" data-assembly-id="santa-assembly" data-assembly-name="Santa Assembly" aria-label="Delete Santa Assembly" class="assembly-card-delete">
+            <span class="material-symbols-outlined" aria-hidden="true">...</span>
+          </button>
+          </div>
+
+          <!-- Card 2 -->
+          <div data-assembly-id="bamenda-assembly" class="assembly-card-container">
+          <a href="stitch/assembly.html" data-assembly="bamenda assembly bamenda north-west region" class="assembly-card group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-5 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <header class="flex items-center gap-3.5">
+              <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain shrink-0">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-secondary">Bamenda Assembly</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-[15px] text-gold" aria-hidden="true">location_on</span>
+                  <span>Bamenda, North-West Region</span>
+                </p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Assembly Portal</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+          <button type="button" data-action="delete-assembly" data-assembly-id="bamenda-assembly" data-assembly-name="Bamenda Assembly" aria-label="Delete Bamenda Assembly" class="assembly-card-delete">
+            <span class="material-symbols-outlined" aria-hidden="true">...</span>
+          </button>
+          </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-assemblies" hidden class="bg-light-surface-container-lowest border border-blue-border rounded-md p-12 text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-secondary text-[24px]" aria-hidden="true">search_off</span>
+          </div>
+          <h2 class="font-title text-title-md text-light-on-surface">No matching assemblies found</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Try another assembly name or town, or register a new assembly to add it to the archive.</p>
+          <a href="stitch/registration.html" class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+            <span>Add My Assembly</span>
+          </a>
+        </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav" aria-labelledby="mobile-nav-title" class="w-72 min-h-screen bg-light-primary text-light-on-primary p-6 m-0 backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-5 border-b border-light-primary-container">
+      <h2 id="mobile-nav-title" class="font-title text-title-lg text-light-on-primary">Life Word Archive</h2>
+      <button type="button" data-action="close-dialog" data-dialog="mobile-nav" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-light-on-primary hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="pt-4 flex flex-col gap-2">
+      <a href="index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">folder_shared</span>
+        <span>All Assemblies</span>
+      </a>
+      <a href="stitch/registration.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_business</span>
+        <span>Add My Assembly</span>
+      </a>
+    </nav>
+  </dialog>
+
+  <script src="stitch/assets/js/app.js"></script>
+  <script src="stitch/assets/js/index.js"></script>
+</body></html>

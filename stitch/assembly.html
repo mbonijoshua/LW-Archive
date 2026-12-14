@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa Assembly — Overview | Life Word Archive</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/assembly.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden bg-light-primary text-light-on-primary px-4 py-3 flex items-center justify-between border-b border-light-primary-container sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-9 h-9 object-contain shrink-0">
+        <span class="font-title text-title-md text-light-on-primary truncate">Santa Assembly</span>
+      </div>
+      <button type="button" data-action="show-dialog" data-dialog="mobile-nav" data-menu-toggle aria-label="Open navigation menu" class="w-10 h-10 rounded bg-transparent flex items-center justify-center text-light-on-primary hover:bg-light-primary-container shrink-0">
+        <span class="material-symbols-outlined text-[24px]" data-menu-icon aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Desktop Sidebar (Assembly Portal Shell) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-light-primary text-light-on-primary border-r border-light-primary-container">
+      <div class="p-4 border-b border-light-primary-container">
+        <a href="../index.html" class="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>All Assemblies</span>
+        </a>
+      </div>
+
+      <div class="p-5 border-b border-light-primary-container flex items-center gap-3">
+        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-11 h-11 object-contain shrink-0">
+        <div class="min-w-0">
+          <span class="block font-title text-title-md text-light-on-primary leading-snug">Santa</span>
+          <span class="block font-body text-body-sm text-light-on-primary-container">Santa</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 flex flex-col gap-1.5" aria-label="Assembly sections">
+        <a href="assembly.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+          <span>Reports</span>
+        </a>
+        <a href="photos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span>Photos</span>
+        </a>
+        <a href="videos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">video_library</span>
+          <span>Videos</span>
+        </a>
+        <a href="audios.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_music</span>
+          <span>Audios</span>
+        </a>
+      </nav>
+
+      <div class="p-5 border-t border-light-primary-container">
+        <p class="font-body text-body-sm text-light-on-primary-container">Life Word Archive</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 lg:p-8 max-w-7xl mx-auto w-full flex flex-col gap-8">
+      <!-- Assembly Identity Header -->
+      <section class="bg-light-surface-container-lowest border border-blue-border rounded-md p-6 lg:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-16 h-16 object-contain shrink-0">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Santa Assembly</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-gold" aria-hidden="true">location_on</span>
+              <span>Santa, Mezam Division, North-West Region</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Main Archive Sections -->
+      <section aria-label="Assembly archive sections" class="flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Archive Sections</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Reports -->
+          <a href="reports.html" class="group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-6 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary text-[26px]" aria-hidden="true">description</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-soft text-on-gold-soft font-label text-label-md tabular-nums">14 files</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary">Reports</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Upload, search, and download monthly and annual assembly reports.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Reports</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Photos -->
+          <a href="photos.html" class="group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-6 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary text-[26px]" aria-hidden="true">photo_library</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-soft text-on-gold-soft font-label text-label-md tabular-nums">28 photos</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary">Photos</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Browse assembly photos grouped by upload date with full-screen preview.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Photos</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Videos -->
+          <a href="videos.html" class="group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-6 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary text-[26px]" aria-hidden="true">video_library</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-soft text-on-gold-soft font-label text-label-md tabular-nums">6 videos</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary">Videos</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Watch, search, and download recorded services and assembly gatherings.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Videos</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- Audios -->
+          <a href="audios.html" class="group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-6 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded bg-light-surface-container-low flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-light-primary text-[26px]" aria-hidden="true">library_music</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-gold-soft text-on-gold-soft font-label text-label-md tabular-nums">19 recordings</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-secondary">Audios</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Listen to and download preaching recordings and choir audio archives.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+              <span class="font-label text-label-md text-light-secondary">Open Audios</span>
+              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav" aria-labelledby="mobile-nav-title" class="w-72 min-h-screen bg-light-primary text-light-on-primary p-6 m-0 backdrop:bg-light-scrim/60">
+    <header class="flex items-center justify-between pb-5 border-b border-light-primary-container">
+      <h2 id="mobile-nav-title" class="font-title text-title-lg text-light-on-primary">Santa</h2>
+      <button type="button" data-action="close-dialog" data-dialog="mobile-nav" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-light-on-primary hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="pt-4 flex flex-col gap-2">
+      <a href="../index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>All Assemblies</span>
+      </a>
+      <a href="assembly.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-gold text-[20px]" aria-hidden="true">home</span>
+        <span>Overview</span>
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+        <span>Reports</span>
+      </a>
+      <a href="photos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+        <span>Photos</span>
+      </a>
+      <a href="videos.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">video_library</span>
+        <span>Videos</span>
+      </a>
+      <a href="audios.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_music</span>
+        <span>Audios</span>
+      </a>
+    </nav>
+  </dialog>
+
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/assembly.js"></script>
+</body></html>
