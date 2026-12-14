@@ -21,6 +21,7 @@ function createAssemblyCard(assembly) {
   const container = template.cloneNode(true);
   const card = container.querySelector('.assembly-card');
   container.dataset.assemblyId = assembly.id;
+  card.dataset.assemblyId = assembly.id;
   card.href = `stitch/assembly.html?assembly=${encodeURIComponent(assembly.id)}`;
   card.dataset.assembly = [
     assembly.name,
@@ -51,13 +52,7 @@ async function loadRegisteredAssemblies() {
   }
 
   try {
-    const { data, error } = await window.lifeWordSupabase
-      .from('assemblies')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) throw error;
-    assemblies = data;
+    assemblies = await window.lifeWordSupabaseService.listAssemblies();
   } catch (error) {
     console.error('Unable to load registered assemblies.', error);
     window.alert('Unable to load assemblies from Supabase.');
@@ -103,12 +98,7 @@ document.addEventListener('click', async (event) => {
     }
 
     try {
-      const { error } = await window.lifeWordSupabase
-        .from('assemblies')
-        .delete()
-        .eq('id', assemblyId);
-
-      if (error) throw error;
+      await window.lifeWordSupabaseService.deleteAssembly(assemblyId);
 
       if (!deletedIds.includes(assemblyId)) deletedIds.push(assemblyId);
       localStorage.setItem('life-word-deleted-assemblies', JSON.stringify(deletedIds));

@@ -1,7 +1,47 @@
-# Supabase
+# Supabase local setup
 
-This directory holds the local configuration for your Supabase project, along with the migrations, functions, and seed data you add over time. Commit it to version control, but leave out local CLI state such as `.temp/` and any file with secrets, like `functions/.env`.
+This project uses the Supabase CLI with Docker for local development.
 
-Run `supabase --help` to see what the CLI can do, or read the [local development guide](https://supabase.com/docs/guides/local-development).
+## Start the local stack
 
-[Supabase](https://supabase.com) is an open source Postgres development platform.
+From the repository root:
+
+```powershell
+npm.cmd install
+docker pull public.ecr.aws/supabase/postgrest:v12.2.12
+docker tag public.ecr.aws/supabase/postgrest:v12.2.12 public.ecr.aws/supabase/postgrest:v17.1
+npx.cmd supabase start --exclude storage-api,logflare,vector
+```
+
+The first start downloads the local Supabase images. The CLI applies migrations from `supabase/migrations/` when it starts. This project excludes Storage and Analytics because it only uses the database and API.
+
+The PostgREST tag commands work around a current Supabase CLI image-tag issue on Windows. They only need to be run once per Docker Desktop installation.
+
+## Inspect the stack
+
+```powershell
+npx.cmd supabase status
+npx.cmd supabase status --output json
+```
+
+The local services are:
+
+- Studio: `http://127.0.0.1:54323`
+- API: `http://127.0.0.1:54321`
+- Database: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`
+
+Copy the **publishable** key printed by `supabase status` into `stitch/assets/js/supabase-config.js` for local development. Never copy a secret or service-role key into frontend code.
+
+## Reset and apply migrations
+
+```powershell
+npx.cmd supabase db reset
+```
+
+This recreates the local database and reapplies migrations.
+
+## Stop the stack
+
+```powershell
+npx.cmd supabase stop
+```

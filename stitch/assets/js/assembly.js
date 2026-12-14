@@ -29,14 +29,8 @@ async function getAssembly() {
 
   if (staticAssemblies[id]) return staticAssemblies[id];
 
-  const { data, error } = await window.lifeWordSupabase
-    .from('assemblies')
-    .select('*')
-    .eq('id', id)
-    .maybeSingle();
-
-  if (error) throw error;
-  if (data) return data;
+  const assembly = await window.lifeWordSupabaseService.getAssembly(id);
+  if (assembly) return assembly;
 
   let assemblies = [];
   try {

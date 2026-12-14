@@ -11,6 +11,9 @@ create table public.assemblies (
 
 alter table public.assemblies enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.assemblies to anon, authenticated;
+
 create policy "Public can read assemblies"
 on public.assemblies
 for select
@@ -28,3 +31,10 @@ on public.assemblies
 for delete
 to anon
 using (true);
+
+create policy "Public can update assemblies"
+on public.assemblies
+for update
+to anon
+using (true)
+with check (true);

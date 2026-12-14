@@ -26,11 +26,7 @@ document.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
 
   try {
-    const { error } = await window.lifeWordSupabase
-      .from('assemblies')
-      .insert(assembly);
-
-    if (error) throw error;
+    await window.lifeWordSupabaseService.createAssembly(assembly);
 
     const portalLink = document.querySelector('#reg-confirmation a');
     portalLink.href = `assembly.html?assembly=${encodeURIComponent(id)}`;
