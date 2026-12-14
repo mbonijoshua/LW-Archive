@@ -23,9 +23,20 @@ const staticAssemblies = {
   }
 };
 
-function getAssembly() {
+async function getAssembly() {
   const id = new URLSearchParams(window.location.search).get('assembly');
   if (!id) return staticAssemblies['santa-assembly'];
+
+  if (staticAssemblies[id]) return staticAssemblies[id];
+
+  const { data, error } = await window.lifeWordSupabase
+    .from('assemblies')
+    .select('*')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (data) return data;
 
   let assemblies = [];
   try {
@@ -36,12 +47,19 @@ function getAssembly() {
   }
 
   return assemblies.find((assembly) => assembly.id === id) ||
-    staticAssemblies[id] ||
     staticAssemblies['santa-assembly'];
 }
 
-function updateAssemblyPortal() {
-  const assembly = getAssembly();
+async function updateAssemblyPortal() {
+  let assembly;
+  try {
+    assembly = await getAssembly();
+  } catch (error) {
+    console.error('Unable to load assembly.', error);
+    window.alert('Unable to load this assembly. Showing the default assembly instead.');
+    assembly = staticAssemblies['santa-assembly'];
+  }
+
   const locationText = `${assembly.town}, ${assembly.division}, ${assembly.region} Region`;
 
   document.title = `${assembly.name} — Overview | Life Word Archive`;

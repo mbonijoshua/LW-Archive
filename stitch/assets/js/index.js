@@ -38,23 +38,29 @@ function createAssemblyCard(assembly) {
   return container;
 }
 
-function loadRegisteredAssemblies() {
+async function loadRegisteredAssemblies() {
   const grid = document.getElementById('assemblies-grid');
   const emptyState = document.getElementById('empty-assemblies');
   let assemblies = [];
   let deletedIds = [];
 
   try {
-    assemblies = JSON.parse(localStorage.getItem('life-word-assemblies') || '[]');
-  } catch (error) {
-    console.error('Unable to read saved assemblies.', error);
-    assemblies = [];
-  }
-
-  try {
     deletedIds = JSON.parse(localStorage.getItem('life-word-deleted-assemblies') || '[]');
   } catch (error) {
     console.error('Unable to read deleted assemblies.', error);
+  }
+
+  try {
+    const { data, error } = await window.lifeWordSupabase
+      .from('assemblies')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+    assemblies = data;
+  } catch (error) {
+    console.error('Unable to load registered assemblies.', error);
+    window.alert('Unable to load assemblies from Supabase.');
   }
 
   document.querySelectorAll('.assembly-card-container').forEach((container) => {
@@ -79,7 +85,7 @@ function loadRegisteredAssemblies() {
 
 loadRegisteredAssemblies();
 
-document.addEventListener('click', (event) => {
+document.addEventListener('click', async (event) => {
   const control = event.target.closest('[data-action]');
   if (!control) return;
 
@@ -88,24 +94,27 @@ document.addEventListener('click', (event) => {
     if (!window.confirm(`Delete ${assemblyName}? This action cannot be undone.`)) return;
 
     const assemblyId = control.dataset.assemblyId;
-    let assemblies = [];
     let deletedIds = [];
 
     try {
-      assemblies = JSON.parse(localStorage.getItem('life-word-assemblies') || '[]');
       deletedIds = JSON.parse(localStorage.getItem('life-word-deleted-assemblies') || '[]');
     } catch (error) {
-      console.error('Unable to read assemblies for deletion.', error);
+      console.error('Unable to read deleted assemblies.', error);
     }
 
-    assemblies = assemblies.filter((assembly) => assembly.id !== assemblyId);
-    if (!deletedIds.includes(assemblyId)) deletedIds.push(assemblyId);
-
     try {
-      localStorage.setItem('life-word-assemblies', JSON.stringify(assemblies));
+      const { error } = await window.lifeWordSupabase
+        .from('assemblies')
+        .delete()
+        .eq('id', assemblyId);
+
+      if (error) throw error;
+
+      if (!deletedIds.includes(assemblyId)) deletedIds.push(assemblyId);
       localStorage.setItem('life-word-deleted-assemblies', JSON.stringify(deletedIds));
     } catch (error) {
-      console.error('Unable to save assembly deletion.', error);
+      console.error('Unable to delete assembly.', error);
+      window.alert('Unable to delete this assembly. Please try again.');
       return;
     }
 

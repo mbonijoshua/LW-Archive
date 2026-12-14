@@ -1,4 +1,4 @@
-document.addEventListener('submit', (event) => {
+document.addEventListener('submit', async (event) => {
   if (event.target.dataset.submit !== 'registration') return;
 
   event.preventDefault();
@@ -22,20 +22,26 @@ document.addEventListener('submit', (event) => {
     contact
   };
 
-  let assemblies = [];
-  try {
-    assemblies = JSON.parse(localStorage.getItem('life-word-assemblies') || '[]');
-  } catch (error) {
-    console.error('Unable to read saved assemblies.', error);
-    assemblies = [];
-  }
-  assemblies.push(assembly);
-  localStorage.setItem('life-word-assemblies', JSON.stringify(assemblies));
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
 
-  const portalLink = document.querySelector('#reg-confirmation a');
-  portalLink.href = `assembly.html?assembly=${encodeURIComponent(id)}`;
-  document.getElementById('reg-confirmation').hidden = false;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try {
+    const { error } = await window.lifeWordSupabase
+      .from('assemblies')
+      .insert(assembly);
+
+    if (error) throw error;
+
+    const portalLink = document.querySelector('#reg-confirmation a');
+    portalLink.href = `assembly.html?assembly=${encodeURIComponent(id)}`;
+    document.getElementById('reg-confirmation').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (error) {
+    console.error('Unable to register assembly.', error);
+    window.alert('Unable to register this assembly. Please try again.');
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 document.addEventListener('click', (event) => {
