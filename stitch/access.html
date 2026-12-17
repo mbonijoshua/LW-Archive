@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Life Word Archive</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-auth-page="true" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-screen flex items-center justify-center p-5">
+    <section class="w-full max-w-lg bg-light-surface-container-lowest border border-blue-border rounded-md p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <header class="flex items-center gap-4">
+        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Life Word Archive</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Browse freely or sign in to contribute.</p>
+        </div>
+      </header>
+
+      <section class="flex flex-col gap-3" aria-labelledby="guest-heading">
+        <h2 id="guest-heading" class="font-title text-title-lg text-light-on-surface">Visit as a guest</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Browse assemblies, photos, videos, audio, and reports without an account.</p>
+        <button type="button" data-action="continue-guest" class="w-full px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          Continue as guest
+        </button>
+      </section>
+
+      <div class="border-t border-blue-tint"></div>
+
+      <section class="flex flex-col gap-4" aria-labelledby="contributor-heading">
+        <div>
+          <h2 id="contributor-heading" class="font-title text-title-lg text-light-on-surface">Contributor sign in</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sign in or create an account to register assemblies, upload media and reports, and manage assemblies you own.</p>
+        </div>
+
+        <div data-auth-continue hidden class="flex flex-col gap-3">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-auth-welcome role="status"></p>
+          <button type="button" data-action="continue-contributor" class="w-full px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            Continue signed in
+          </button>
+        </div>
+
+        <form data-auth-form class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Email</span>
+            <input name="email" type="email" autocomplete="email" required class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Password</span>
+            <input name="password" type="password" autocomplete="current-password" minlength="8" required class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+          </label>
+          <p data-auth-message role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant"></p>
+          <button type="submit" data-auth-submit class="w-full px-5 py-3 rounded bg-light-secondary text-white font-label text-label-lg hover:opacity-90">
+            Sign in
+          </button>
+          <button type="button" data-auth-toggle class="text-light-secondary font-label text-label-md underline">
+            Create a contributor account
+          </button>
+        </form>
+
+        <button type="button" data-action="sign-out" hidden class="self-start text-light-secondary font-label text-label-md underline">
+          Sign out
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/access.js"></script>
+</body>
+</html>

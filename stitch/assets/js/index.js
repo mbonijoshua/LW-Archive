@@ -35,7 +35,12 @@ function createAssemblyCard(assembly) {
   const deleteButton = container.querySelector('.assembly-card-delete');
   deleteButton.dataset.assemblyId = assembly.id;
   deleteButton.dataset.assemblyName = assembly.name;
+  deleteButton.dataset.ownerId = assembly.created_by || '';
   deleteButton.setAttribute('aria-label', `Delete ${assembly.name}`);
+  const currentUser = window.lifeWordAuth
+    ? window.lifeWordAuth.getCurrentUser()
+    : null;
+  deleteButton.hidden = !currentUser || currentUser.id !== assembly.created_by;
   return container;
 }
 
@@ -43,14 +48,6 @@ async function loadRegisteredAssemblies() {
   const grid = document.getElementById('assemblies-grid');
   const emptyState = document.getElementById('empty-assemblies');
   let assemblies = [];
-  let deletedIds = [];
-
-  try {
-    deletedIds = JSON.parse(localStorage.getItem('life-word-deleted-assemblies') || '[]');
-  } catch (error) {
-    console.error('Unable to read deleted assemblies.', error);
-  }
-
   try {
     assemblies = await window.lifeWordSupabaseService.listAssemblies();
   } catch (error) {
@@ -58,12 +55,7 @@ async function loadRegisteredAssemblies() {
     window.alert('Unable to load assemblies from Supabase.');
   }
 
-  document.querySelectorAll('.assembly-card-container').forEach((container) => {
-    if (deletedIds.includes(container.dataset.assemblyId)) container.remove();
-  });
-
   assemblies.forEach((assembly) => {
-    if (deletedIds.includes(assembly.id)) return;
     grid.insertBefore(createAssemblyCard(assembly), emptyState);
   });
 
@@ -85,23 +77,27 @@ document.addEventListener('click', async (event) => {
   if (!control) return;
 
   if (control.dataset.action === 'delete-assembly') {
+    let user;
+    try {
+      user = await window.lifeWordAuth.requireUser();
+    } catch (error) {
+      console.error('Unable to verify contributor access.', error);
+      window.alert(error.message || 'Unable to verify your sign-in. Please try again.');
+      return;
+    }
+    if (!user) return;
+    if (control.dataset.ownerId !== user.id) {
+      window.alert('Only the contributor who registered this assembly can delete it.');
+      return;
+    }
+
     const assemblyName = control.dataset.assemblyName;
     if (!window.confirm(`Delete ${assemblyName}? This action cannot be undone.`)) return;
 
     const assemblyId = control.dataset.assemblyId;
-    let deletedIds = [];
-
-    try {
-      deletedIds = JSON.parse(localStorage.getItem('life-word-deleted-assemblies') || '[]');
-    } catch (error) {
-      console.error('Unable to read deleted assemblies.', error);
-    }
 
     try {
       await window.lifeWordSupabaseService.deleteAssembly(assemblyId);
-
-      if (!deletedIds.includes(assemblyId)) deletedIds.push(assemblyId);
-      localStorage.setItem('life-word-deleted-assemblies', JSON.stringify(deletedIds));
     } catch (error) {
       console.error('Unable to delete assembly.', error);
       window.alert('Unable to delete this assembly. Please try again.');

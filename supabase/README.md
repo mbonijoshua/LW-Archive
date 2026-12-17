@@ -1,6 +1,7 @@
 # Supabase local setup
 
-This project uses the Supabase CLI with Docker for local development.
+This project uses hosted Supabase by default. Add `?supabase=local` to a page URL
+to use the local CLI stack described below.
 
 ## Start the local stack
 

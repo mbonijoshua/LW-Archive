@@ -14,9 +14,8 @@
     }
   };
 
-  const isLocal = window.location.protocol === 'file:' ||
-    ['localhost', '127.0.0.1'].includes(window.location.hostname);
-  const environment = isLocal ? environments.local : environments.hosted;
+  const useLocal = new URLSearchParams(window.location.search).get('supabase') === 'local';
+  const environment = useLocal ? environments.local : environments.hosted;
 
   window.lifeWordSupabase = window.supabase.createClient(
     environment.url,

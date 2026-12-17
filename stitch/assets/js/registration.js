@@ -1,3 +1,8 @@
+window.lifeWordAuth.requireUser().catch((error) => {
+  console.error('Unable to verify contributor access.', error);
+  window.alert(error.message || 'Unable to verify your sign-in. Please try again.');
+});
+
 document.addEventListener('submit', async (event) => {
   if (event.target.dataset.submit !== 'registration') return;
 
@@ -26,6 +31,8 @@ document.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
 
   try {
+    const user = await window.lifeWordAuth.requireUser();
+    if (!user) return;
     await window.lifeWordSupabaseService.createAssembly(assembly);
 
     const portalLink = document.querySelector('#reg-confirmation a');
@@ -34,7 +41,7 @@ document.addEventListener('submit', async (event) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (error) {
     console.error('Unable to register assembly.', error);
-    window.alert('Unable to register this assembly. Please try again.');
+    window.alert(error.message || 'Unable to register this assembly. Please try again.');
   } finally {
     submitButton.disabled = false;
   }

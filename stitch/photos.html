@@ -82,7 +82,7 @@
       <div id="upload-confirmation" hidden role="status" class="bg-gold-soft border border-gold-border rounded-md p-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="material-symbols-outlined text-on-gold-soft text-[20px]" aria-hidden="true">check_circle</span>
-          <p class="font-body text-body-md text-on-gold-soft">Photos have been uploaded to Yaoundé Central Assembly.</p>
+          <p class="font-body text-body-md text-on-gold-soft">Photos have been uploaded to the assembly archive.</p>
         </div>
         <button type="button" data-action="dismiss-confirmation" aria-label="Dismiss confirmation" class="text-on-gold-soft hover:opacity-75">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
@@ -184,7 +184,7 @@
     <form data-submit="photo-upload" class="py-5 flex flex-col gap-4">
       <label class="flex flex-col gap-1.5">
         <span class="font-label text-label-md text-light-on-surface">Select Photos</span>
-        <input type="file" accept="image/*" multiple class="w-full text-body-sm text-light-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-light-surface-container-low file:text-light-primary file:font-label file:text-label-md">
+        <input type="file" accept="image/*" multiple required class="w-full text-body-sm text-light-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-light-surface-container-low file:text-light-primary file:font-label file:text-label-md">
       </label>
       <div id="upload-progress-wrap" hidden class="flex flex-col gap-1.5 pt-2">
         <div class="flex items-center justify-between">
@@ -242,6 +242,10 @@
     </nav>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/supabase-service.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/photos.js"></script>
 </body></html>

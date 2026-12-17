@@ -4,9 +4,23 @@ const reportsList = document.getElementById('reports-list');
 const emptyReports = document.getElementById('empty-reports');
 const reportTemplate = document.getElementById('report-row-template');
 const statusBanner = document.getElementById('report-status');
+const statusMessage = statusBanner.querySelector('p');
+const statusIcon = statusBanner.querySelector('.material-symbols-outlined');
 const portalId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
 const storageKey = `life-word-reports-${portalId}`;
 let currentPreviewDate = '';
+let remoteReports = {};
+let assemblyContextReady;
+
+function showStatus(message, isError) {
+  statusMessage.textContent = message;
+  statusBanner.style.backgroundColor = isError ? '#fef2f2' : '';
+  statusBanner.style.borderColor = isError ? '#b91c1c' : '';
+  statusMessage.style.color = isError ? '#b91c1c' : '';
+  statusBanner.setAttribute('role', isError ? 'alert' : 'status');
+  statusIcon.textContent = isError ? '×' : '✓';
+  statusBanner.hidden = false;
+}
 
 function getAssemblyContext() {
   const staticAssemblies = {
@@ -38,11 +52,27 @@ function getAssemblyContext() {
     console.error('Unable to read the assembly portal.', error);
   }
 
-  return staticAssemblies['santa-assembly'];
+  return null;
 }
 
-function updateAssemblyContext() {
-  const context = getAssemblyContext();
+async function updateAssemblyContext() {
+  let context = getAssemblyContext();
+  if (!context) {
+    try {
+      const assembly = await window.lifeWordSupabaseService.getAssembly(portalId);
+      if (!assembly) throw new Error('The selected assembly could not be found.');
+      context = {
+        name: assembly.name,
+        assembly: assembly.name.replace(/\s+assembly$/i, ''),
+        district: assembly.division || assembly.region
+      };
+    } catch (error) {
+      console.error('Unable to load the report assembly.', error);
+      showStatus(error.message || 'Unable to load this assembly. Reports cannot be saved.', true);
+      return false;
+    }
+  }
+
   form.elements.assembly.value = context.assembly;
   form.elements.district.value = context.district;
   document.title = `Sunday Reports — ${context.name} | Life Word Archive`;
@@ -54,6 +84,7 @@ function updateAssemblyContext() {
   document.querySelector('body > div > aside > div:nth-child(2) span:last-child').textContent =
     context.assembly;
   document.getElementById('mobile-nav-title').textContent = context.name;
+  return true;
 }
 
 function preservePortalLinks() {
@@ -172,10 +203,13 @@ function updatePreview() {
 
 function readSavedReports() {
   try {
-    return JSON.parse(localStorage.getItem(storageKey) || '{}');
+    return {
+      ...remoteReports,
+      ...JSON.parse(localStorage.getItem(storageKey) || '{}')
+    };
   } catch (error) {
     console.error('Unable to read saved reports.', error);
-    return {};
+    return remoteReports;
   }
 }
 
@@ -185,9 +219,7 @@ function saveReports(reports) {
     return true;
   } catch (error) {
     console.error('Unable to save reports.', error);
-    statusBanner.querySelector('p').textContent =
-      'The report could not be saved. Check browser storage and try again.';
-    statusBanner.hidden = false;
+    showStatus('The report could not be saved. Check browser storage and try again.', true);
     return false;
   }
 }
@@ -256,24 +288,49 @@ function renderSavedReports() {
 }
 
 form.addEventListener('input', updatePreview);
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const report = getFormData();
-  report.summary = buildSummary(report);
-  report.totalParticipants = Number(report.men) + Number(report.women) +
-    Number(report.youths) + Number(report.children);
-  report.savedAt = new Date().toISOString();
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
 
-  const reports = readSavedReports();
-  reports[report.date] = report;
-  if (!saveReports(reports)) return;
-  renderSavedReports();
+  try {
+    if (!await assemblyContextReady) return;
+    const report = getFormData();
+    report.summary = buildSummary(report);
+    report.totalParticipants = Number(report.men) + Number(report.women) +
+      Number(report.youths) + Number(report.children);
+    report.savedAt = new Date().toISOString();
+    const user = await window.lifeWordAuth.requireUser();
+    if (!user) return;
+    const blob = new Blob([report.summary], { type: 'text/plain;charset=utf-8' });
+    const uploaded = await window.lifeWordSupabaseService.uploadArchiveFile(
+      'report',
+      blob,
+      `Sunday service report ${report.date}.txt`,
+      portalId,
+      report
+    );
+    if (!uploaded) return;
 
-  statusBanner.querySelector('p').textContent =
-    `Report for ${formatServiceDate(report.date)} saved successfully.`;
-  statusBanner.hidden = false;
-  document.getElementById('create-report-modal').close();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+    remoteReports[report.date] = report;
+    const reports = readSavedReports();
+    reports[report.date] = report;
+    const savedLocally = saveReports(reports);
+    renderSavedReports();
+    showStatus(
+      savedLocally
+        ? `Report for ${formatServiceDate(report.date)} saved successfully.`
+        : `Report for ${formatServiceDate(report.date)} was uploaded, but could not be cached in this browser.`,
+      !savedLocally
+    );
+    document.getElementById('create-report-modal').close();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (error) {
+    console.error('Unable to save report.', error);
+    showStatus(error.message || 'The report could not be uploaded. Please try again.', true);
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 document.getElementById('saved-report-search').addEventListener('input', filterSavedReports);
@@ -311,7 +368,26 @@ document.addEventListener('click', (event) => {
   }
 });
 
+async function loadRemoteReports() {
+  try {
+    const files = await window.lifeWordSupabaseService.listArchiveFiles('report', portalId);
+    files.forEach((file) => {
+      if (file.details && file.details.date && file.details.summary) {
+        remoteReports[file.details.date] = file.details;
+      }
+    });
+    renderSavedReports();
+  } catch (error) {
+    console.error('Unable to load saved reports from Supabase.', error);
+    showStatus(
+      'Shared reports could not be loaded. Reports saved in this browser remain available.',
+      true
+    );
+  }
+}
+
 renderSavedReports();
-updateAssemblyContext();
+assemblyContextReady = updateAssemblyContext();
 preservePortalLinks();
 updatePreview();
+loadRemoteReports();

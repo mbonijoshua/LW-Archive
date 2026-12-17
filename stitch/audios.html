@@ -82,7 +82,7 @@
       <div id="upload-confirmation" hidden role="status" class="bg-gold-soft border border-gold-border rounded-md p-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="material-symbols-outlined text-on-gold-soft text-[20px]" aria-hidden="true">check_circle</span>
-          <p class="font-body text-body-md text-on-gold-soft"><strong id="uploaded-name">Recording</strong> has been uploaded to Yaoundé Central Assembly.</p>
+          <p class="font-body text-body-md text-on-gold-soft"><strong id="uploaded-name">Recording</strong> has been uploaded to the assembly archive.</p>
         </div>
         <button type="button" data-action="dismiss-confirmation" aria-label="Dismiss confirmation" class="text-on-gold-soft hover:opacity-75">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
@@ -128,7 +128,7 @@
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
               <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">42:18</span>
-              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+              <button type="button" data-action="download-sample" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
                 <span>Download</span>
               </button>
@@ -148,7 +148,7 @@
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
               <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18:45</span>
-              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+              <button type="button" data-action="download-sample" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
                 <span>Download</span>
               </button>
@@ -168,7 +168,7 @@
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
               <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">36:12</span>
-              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+              <button type="button" data-action="download-sample" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
                 <span>Download</span>
               </button>
@@ -193,7 +193,7 @@
     <header class="flex items-start justify-between gap-4 pb-4 border-b border-blue-tint">
       <div>
         <h2 id="upload-title" class="font-title text-title-lg text-light-on-surface">Upload Audio Recording</h2>
-        <p class="font-body text-body-sm text-light-on-surface-variant">Add an MP3 or WAV recording to Yaoundé Central Assembly.</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Add an MP3 or WAV recording to this assembly archive.</p>
       </div>
       <button type="button" data-action="close-dialog" data-dialog="upload-modal" aria-label="Close dialog" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
@@ -206,7 +206,7 @@
       </label>
       <label class="flex flex-col gap-1.5">
         <span class="font-label text-label-md text-light-on-surface">Select Audio File</span>
-        <input type="file" accept="audio/*" class="w-full text-body-sm text-light-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-light-surface-container-low file:text-light-primary file:font-label file:text-label-md">
+        <input type="file" accept="audio/*" required class="w-full text-body-sm text-light-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-light-surface-container-low file:text-light-primary file:font-label file:text-label-md">
       </label>
       <div id="upload-progress-wrap" hidden class="flex flex-col gap-1.5 pt-2">
         <div class="flex items-center justify-between">
@@ -264,6 +264,10 @@
     </nav>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/supabase-service.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/audios.js"></script>
 </body></html>

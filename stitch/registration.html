@@ -121,19 +121,17 @@
             </label>
           </div>
 
-          <!-- Optional Assembly Logo -->
           <div class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Assembly Logo (Optional)</span>
-            <label class="border border-dashed border-light-outline-variant rounded-md bg-light-surface-container-low p-5 flex flex-col sm:flex-row items-center gap-4 cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <span class="font-label text-label-md text-light-on-surface">Assembly Logo</span>
+            <div class="border border-dashed border-light-outline-variant rounded-md bg-light-surface-container-low p-5 flex flex-col sm:flex-row items-center gap-4">
               <div class="w-12 h-12 rounded bg-light-surface-container-lowest border border-dashed border-gold-border flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">upload_file</span>
+                <span class="material-symbols-outlined text-light-secondary text-[22px]" aria-hidden="true">photo_library</span>
               </div>
               <div class="text-center sm:text-left">
-                <p class="font-label text-label-lg text-light-on-surface">Upload shared Life Word logo</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant">Optional — assemblies share the standard Life Word logo by default (PNG or JPG).</p>
+                <p class="font-label text-label-lg text-light-on-surface">Shared Life Word logo</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Assemblies use the standard logo. Custom logos are not supported yet.</p>
               </div>
-              <input type="file" accept="image/*" class="sr-only">
-            </label>
+            </div>
           </div>
 
           <!-- Actions -->
@@ -173,6 +171,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
   <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
   <script src="assets/js/supabase-service.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/registration.js"></script>

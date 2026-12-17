@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Life Word Archive — Central Assemblies Dashboard</title>
+  <script>
+    try {
+      if (!sessionStorage.getItem('life-word-entry-choice')) {
+        window.location.replace('stitch/access.html?next=../index.html');
+      }
+    } catch (error) {
+      console.error('Unable to check the selected visit mode.', error);
+    }
+  </script>
 <link rel="stylesheet" href="stitch/assets/css/app.css">
 <link rel="stylesheet" href="stitch/assets/css/index.css">
 </head>
@@ -101,7 +110,7 @@
               <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
             </div>
           </a>
-          <button type="button" data-action="delete-assembly" data-assembly-id="santa-assembly" data-assembly-name="Santa Assembly" aria-label="Delete Santa Assembly" class="assembly-card-delete">
+          <button type="button" data-action="delete-assembly" data-assembly-id="santa-assembly" data-assembly-name="Santa Assembly" aria-label="Delete Santa Assembly" class="assembly-card-delete" hidden>
             <span class="material-symbols-outlined" aria-hidden="true">...</span>
           </button>
           </div>
@@ -124,7 +133,7 @@
               <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
             </div>
           </a>
-          <button type="button" data-action="delete-assembly" data-assembly-id="bamenda-assembly" data-assembly-name="Bamenda Assembly" aria-label="Delete Bamenda Assembly" class="assembly-card-delete">
+          <button type="button" data-action="delete-assembly" data-assembly-id="bamenda-assembly" data-assembly-name="Bamenda Assembly" aria-label="Delete Bamenda Assembly" class="assembly-card-delete" hidden>
             <span class="material-symbols-outlined" aria-hidden="true">...</span>
           </button>
           </div>
@@ -167,6 +176,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
   <script src="stitch/assets/js/supabase-config.js"></script>
+  <script src="stitch/assets/js/auth.js"></script>
   <script src="stitch/assets/js/supabase-service.js"></script>
   <script src="stitch/assets/js/app.js"></script>
   <script src="stitch/assets/js/index.js"></script>
