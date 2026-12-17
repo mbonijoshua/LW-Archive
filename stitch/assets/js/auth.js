@@ -4,6 +4,8 @@
 
   let currentUser = null;
   let initializationError = null;
+  let passwordRecoveryPending = false;
+  const passwordRecoveryListeners = new Set();
   const accessPage = window.location.pathname.endsWith('/access.html');
   const dashboardPage = window.location.pathname.endsWith('/dashboard.html');
   const isAuthPage = document.body.dataset.authPage === 'true';
@@ -71,7 +73,7 @@
         signOutButton.disabled = true;
         try {
           await window.lifeWordAuth.signOut();
-          window.sessionStorage.removeItem('life-word-entry-choice');
+          window.localStorage.removeItem('life-word-entry-choice');
           updateUi();
         } catch (error) {
           console.error('Sign out failed.', error);
@@ -87,7 +89,11 @@
     }
   }
 
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      passwordRecoveryPending = true;
+      passwordRecoveryListeners.forEach((listener) => listener());
+    }
     currentUser = session && session.user;
     initializationError = null;
     updateUi();
@@ -165,12 +171,45 @@
     updateUi();
   }
 
+  async function requestPasswordReset(email) {
+    const { error } = await client.auth.resetPasswordForEmail(email.trim());
+    if (error) throw error;
+  }
+
+  async function verifyPasswordResetPasskey(email, token) {
+    const { data, error } = await client.auth.verifyOtp({
+      email: email.trim(),
+      token: token.trim(),
+      type: 'recovery'
+    });
+    if (error) throw error;
+    currentUser = data.user;
+    updateUi();
+    return data;
+  }
+
+  async function updatePassword(password) {
+    const { data, error } = await client.auth.updateUser({ password });
+    if (error) throw error;
+    currentUser = data.user;
+    updateUi();
+    return data;
+  }
+
   window.lifeWordAuth = {
     ready,
     requireUser,
     signIn,
     signUp,
     signOut,
+    requestPasswordReset,
+    verifyPasswordResetPasskey,
+    updatePassword,
+    onPasswordRecovery: (listener) => {
+      passwordRecoveryListeners.add(listener);
+      if (passwordRecoveryPending) listener();
+      return () => passwordRecoveryListeners.delete(listener);
+    },
     getCurrentUser: () => currentUser
   };
 })();

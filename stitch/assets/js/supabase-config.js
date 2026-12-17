@@ -19,7 +19,14 @@
 
   window.lifeWordSupabase = window.supabase.createClient(
     environment.url,
-    environment.publishableKey
+    environment.publishableKey,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
   );
   window.lifeWordSupabaseConfig = environment;
 })();

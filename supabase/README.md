@@ -3,6 +3,16 @@
 This project uses hosted Supabase by default. Add `?supabase=local` to a page URL
 to use the local CLI stack described below.
 
+## Hosted email authentication
+
+For first-time account creation to grant immediate access, open the hosted
+Supabase dashboard and disable **Authentication > Providers > Email >
+Confirm email**.
+
+The password-recovery flow sends a 6-digit passkey. In the hosted dashboard,
+open **Authentication > Email Templates > Reset Password** and make sure the
+template includes the `{{ .Token }}` variable.
+
 ## Start the local stack
 
 From the repository root:

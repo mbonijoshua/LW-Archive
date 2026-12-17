@@ -6,7 +6,7 @@
   <title>Life Word Archive — Central Assemblies Dashboard</title>
   <script>
     try {
-      if (!sessionStorage.getItem('life-word-entry-choice')) {
+      if (!localStorage.getItem('life-word-entry-choice')) {
         window.location.replace('stitch/access.html?next=../index.html');
       }
     } catch (error) {

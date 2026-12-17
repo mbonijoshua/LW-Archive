@@ -7,8 +7,18 @@
   const welcome = document.querySelector('[data-auth-welcome]');
   const continueSignedIn = document.querySelector('[data-auth-continue]');
   const signOutButton = document.querySelector('[data-action="sign-out"]');
+  const recoveryButton = document.querySelector('[data-auth-recovery]');
+  const recoveryForm = document.querySelector('[data-password-recovery]');
+  const recoveryMessage = document.querySelector('[data-recovery-message]');
+  const recoverySubmit = document.querySelector('[data-recovery-submit]');
+  const recoveryBack = document.querySelector('[data-recovery-back]');
+  const emailGroup = document.querySelector('[data-recovery-email]');
+  const passkeyGroup = document.querySelector('[data-recovery-passkey]');
+  const passwordGroup = document.querySelector('[data-recovery-password]');
   const params = new URLSearchParams(window.location.search);
   let isSignUp = false;
+  let recoveryStep = 'email';
+  let passwordRecoveryActive = false;
 
   function getNextUrl() {
     const requestedUrl = params.get('next');
@@ -31,7 +41,58 @@
     message.style.color = isError ? '#b91c1c' : '';
   }
 
+  function showRecoveryMessage(text, isError) {
+    recoveryMessage.textContent = text;
+    recoveryMessage.style.color = isError ? '#b91c1c' : '';
+  }
+
+  function setRecoveryStep(step) {
+    recoveryStep = step;
+    const emailInput = recoveryForm.elements.email;
+    const passkeyInput = recoveryForm.elements.passkey;
+    const passwordInput = recoveryForm.elements.password;
+
+    emailGroup.hidden = step !== 'email';
+    emailInput.disabled = step !== 'email';
+    emailInput.required = step === 'email';
+    passkeyGroup.hidden = step !== 'passkey';
+    passkeyInput.disabled = step !== 'passkey';
+    passkeyInput.required = step === 'passkey';
+    passwordGroup.hidden = step !== 'password';
+    passwordInput.disabled = step !== 'password';
+    passwordInput.required = step === 'password';
+
+    if (step === 'email') recoverySubmit.textContent = 'Send passkey';
+    if (step === 'passkey') recoverySubmit.textContent = 'Confirm passkey';
+    if (step === 'password') recoverySubmit.textContent = 'Create new password';
+  }
+
+  function openRecovery() {
+    recoveryForm.elements.email.value = form.elements.email.value.trim();
+    form.hidden = true;
+    recoveryForm.hidden = false;
+    recoveryButton.hidden = true;
+    setRecoveryStep('email');
+    showRecoveryMessage('', false);
+    recoveryForm.elements.email.focus();
+  }
+
+  function openPasswordReset() {
+    passwordRecoveryActive = true;
+    form.hidden = true;
+    continueSignedIn.hidden = true;
+    signOutButton.hidden = true;
+    recoveryForm.hidden = false;
+    setRecoveryStep('password');
+    showRecoveryMessage('Create a new password for your account.', false);
+    recoveryForm.elements.password.focus();
+  }
+
   function updateSignedInUi(user) {
+    if (passwordRecoveryActive) {
+      openPasswordReset();
+      return;
+    }
     continueSignedIn.hidden = !user;
     signOutButton.hidden = !user;
     form.hidden = Boolean(user);
@@ -40,6 +101,7 @@
 
   function setAuthMode(signUp) {
     isSignUp = signUp;
+    recoveryButton.hidden = signUp;
     document.getElementById('contributor-heading').textContent =
       isSignUp ? 'Create a contributor account' : 'Contributor sign in';
     form.elements.password.autocomplete = isSignUp ? 'new-password' : 'current-password';
@@ -52,7 +114,7 @@
     try {
       await auth.ready;
       if (auth.getCurrentUser()) await auth.signOut();
-      window.sessionStorage.setItem('life-word-entry-choice', 'guest');
+      window.localStorage.setItem('life-word-entry-choice', 'guest');
       window.location.assign(new URL('../index.html', window.location.href).href);
     } catch (error) {
       console.error('Unable to continue as a guest.', error);
@@ -61,7 +123,7 @@
   });
 
   document.querySelector('[data-action="continue-contributor"]').addEventListener('click', () => {
-    window.sessionStorage.setItem('life-word-entry-choice', 'contributor');
+    window.localStorage.setItem('life-word-entry-choice', 'contributor');
     window.location.assign(getNextUrl());
   });
 
@@ -69,7 +131,7 @@
     signOutButton.disabled = true;
     try {
       await auth.signOut();
-      window.sessionStorage.removeItem('life-word-entry-choice');
+      window.localStorage.removeItem('life-word-entry-choice');
       updateSignedInUi(null);
       setAuthMode(false);
     } catch (error) {
@@ -81,6 +143,55 @@
   });
 
   toggleButton.addEventListener('click', () => setAuthMode(!isSignUp));
+
+  recoveryButton.addEventListener('click', openRecovery);
+
+  recoveryBack.addEventListener('click', async () => {
+    if (passwordRecoveryActive) {
+      try {
+        await auth.signOut();
+      } catch (error) {
+        console.error('Unable to leave password reset.', error);
+      }
+    }
+    passwordRecoveryActive = false;
+    recoveryForm.hidden = true;
+    form.hidden = false;
+    recoveryButton.hidden = false;
+    showMessage('', false);
+  });
+
+  recoveryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = recoveryForm.elements.email.value.trim();
+    recoverySubmit.disabled = true;
+
+    try {
+      if (recoveryStep === 'email') {
+        await auth.requestPasswordReset(email);
+        setRecoveryStep('passkey');
+        showRecoveryMessage('Enter the passkey sent to your email.', false);
+        recoveryForm.elements.passkey.focus();
+      } else if (recoveryStep === 'passkey') {
+        await auth.verifyPasswordResetPasskey(
+          email,
+          recoveryForm.elements.passkey.value.trim()
+        );
+        setRecoveryStep('password');
+        showRecoveryMessage('Passkey confirmed. Create a new password.', false);
+        recoveryForm.elements.password.focus();
+      } else {
+        await auth.updatePassword(recoveryForm.elements.password.value);
+        window.localStorage.setItem('life-word-entry-choice', 'contributor');
+        window.location.assign(getNextUrl());
+      }
+    } catch (error) {
+      console.error('Password recovery failed.', error);
+      showRecoveryMessage(error.message || 'Unable to reset your password. Please try again.', true);
+    } finally {
+      recoverySubmit.disabled = false;
+    }
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -94,16 +205,13 @@
       if (isSignUp) {
         const result = await auth.signUp(email, password);
         if (!result.session) {
-          setAuthMode(false);
-          form.elements.email.value = email;
-          showMessage('Account created. Check your email to confirm it, then sign in here.', false);
-          return;
+          await auth.signIn(email, password);
         }
       } else {
         await auth.signIn(email, password);
       }
 
-      window.sessionStorage.setItem('life-word-entry-choice', 'contributor');
+      window.localStorage.setItem('life-word-entry-choice', 'contributor');
       window.location.assign(getNextUrl());
     } catch (error) {
       console.error('Contributor authentication failed.', error);
@@ -117,4 +225,6 @@
   auth.ready.then((user) => {
     updateSignedInUi(user);
   });
+
+  auth.onPasswordRecovery(openPasswordReset);
 })();
