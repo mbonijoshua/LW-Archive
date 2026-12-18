@@ -38,12 +38,12 @@
 
   function showMessage(text, isError) {
     message.textContent = text;
-    message.style.color = isError ? '#b91c1c' : '';
+    message.classList.toggle('is-error', isError);
   }
 
   function showRecoveryMessage(text, isError) {
     recoveryMessage.textContent = text;
-    recoveryMessage.style.color = isError ? '#b91c1c' : '';
+    recoveryMessage.classList.toggle('is-error', isError);
   }
 
   function setRecoveryStep(step) {

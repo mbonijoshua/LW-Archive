@@ -7,85 +7,98 @@
   <link rel="stylesheet" href="assets/css/app.css">
   <link rel="stylesheet" href="assets/css/access.css">
 </head>
-<body data-auth-page="true" class="bg-light-surface text-light-on-surface font-body antialiased">
-  <main class="min-h-screen flex items-center justify-center p-5">
-    <section class="w-full max-w-lg bg-light-surface-container-lowest border border-blue-border rounded-md p-6 sm:p-8 shadow-sm flex flex-col gap-6">
-      <header class="flex items-center gap-4">
-        <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="assembly-logo object-contain">
-        <div>
-          <h1 class="font-headline text-headline-lg text-light-on-surface">LIFE WORD ARCHIVE</h1>
-          <i class="font-body text-body-md text-light-on-surface-variant">Browse freely or sign in to contribute.</i>
-        </div>
-      </header>
+<body data-auth-page="true">
+  <main class="auth-shell">
+    <section class="auth-card" aria-label="Life Word Archive access">
+      <aside class="auth-brand">
+        <header class="brand-header">
+          <img src="../assets/images/life-word-logo.png" alt="Life Word Logo" class="brand-logo">
+          <div>
+            <p class="brand-kicker">Life Word Archive</p>
+            <p class="brand-subtitle">Shared assembly archive</p>
+          </div>
+        </header>
 
-      <section class="flex flex-col gap-3" aria-labelledby="guest-heading">
-        <h2 id="guest-heading" class="font-title text-title-lg text-light-on-surface">Visit as a guest</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">Browse assemblies, photos, videos, audio, and reports without an account.</p>
-        <button type="button" data-action="continue-guest" class="guest-btn rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-          Continue as guest
-        </button>
-      </section>
-
-      <div class="border-t border-blue-tint"></div>
-
-      <section class="flex flex-col gap-4" aria-labelledby="contributor-heading">
-        <div>
-          <h2 id="contributor-heading" class="font-title text-title-lg text-light-on-surface">Contributor sign in</h2>
-          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sign in or create an account to register assemblies, upload media and reports, </p>
+        <div class="brand-copy">
+          <p class="eyebrow">Welcome</p>
+          <h1>Keep the work of the assembly organized.</h1>
+          <p>Browse the archive freely, or sign in to register assemblies and contribute reports, photos, videos, and audio.</p>
         </div>
 
-        <div data-auth-continue hidden class="flex flex-col gap-3">
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-auth-welcome role="status"></p>
-          <button type="button" data-action="continue-contributor" class="w-full px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <section class="guest-card" aria-labelledby="guest-heading">
+          <div>
+            <p class="guest-label">No account needed</p>
+            <h2 id="guest-heading">Browse as a guest</h2>
+            <p>Explore every public assembly and archive collection.</p>
+          </div>
+          <button type="button" data-action="continue-guest" class="guest-button">
+            Continue as guest
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <p class="brand-footer">Built for assembly contributors and the wider church community.</p>
+      </aside>
+
+      <section class="auth-panel" aria-labelledby="contributor-heading">
+        <header class="auth-heading">
+          <p class="eyebrow">Contributor access</p>
+          <h2 id="contributor-heading">Contributor sign in</h2>
+          <p>Only Communicants and verified personels are allowed to sign in as contributor</p>
+        </header>
+
+        <div data-auth-continue hidden class="signed-in-card">
+          <p data-auth-welcome role="status"></p>
+          <button type="button" data-action="continue-contributor" class="primary-button">
             Continue signed in
           </button>
         </div>
 
-        <form data-auth-form class="flex flex-col gap-4">
-          <label class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Email</span>
-            <input name="email" type="email" placeholder="Enter email" autocomplete="email" required class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+        <form data-auth-form class="auth-form">
+          <label class="form-field">
+            <span>Email address</span>
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
           </label>
-          <label class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Password</span>
-            <input name="password" type="password" autocomplete="current-password" minlength="8" required class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+          <label class="form-field">
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required>
           </label>
-          <p data-auth-message role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant"></p>
-          <button type="button" data-auth-recovery class="self-start text-light-secondary font-label text-label-md underline">
+          <p data-auth-message role="status" aria-live="polite" class="form-message"></p>
+          <button type="button" data-auth-recovery class="text-button recovery-button">
             Forgot password?
           </button>
-          <button type="submit" data-auth-submit class="w-full px-5 py-3 rounded bg-light-secondary text-white font-label text-label-lg hover:opacity-90">
+          <button type="submit" data-auth-submit class="primary-button">
             Sign in
           </button>
-          <button type="button" data-auth-toggle class="text-light-secondary font-label text-label-md underline">
+          <button type="button" data-auth-toggle class="text-button mode-toggle">
             Create a contributor account
           </button>
         </form>
 
-        <form data-password-recovery hidden class="flex flex-col gap-4">
-          <label data-recovery-email class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Email</span>
-            <input name="email" type="email" autocomplete="email" required class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+        <form data-password-recovery hidden class="auth-form recovery-form">
+          <label data-recovery-email class="form-field">
+            <span>Email address</span>
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
           </label>
-          <label data-recovery-passkey hidden class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">Passkey</span>
-            <input name="passkey" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" disabled class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
-            <span class="font-body text-body-sm text-light-on-surface-variant">Enter the 6-digit passkey sent to your email.</span>
+          <label data-recovery-passkey hidden class="form-field">
+            <span>6-digit passkey</span>
+            <input name="passkey" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" disabled>
+            <small>Enter the passkey sent to your email.</small>
           </label>
-          <label data-recovery-password hidden class="flex flex-col gap-1.5">
-            <span class="font-label text-label-md text-light-on-surface">New password</span>
-            <input name="password" type="password" autocomplete="new-password" minlength="8" disabled class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
+          <label data-recovery-password hidden class="form-field">
+            <span>New password</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="8" disabled>
           </label>
-          <p data-recovery-message role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant"></p>
-          <button type="submit" data-recovery-submit class="w-full px-5 py-3 rounded bg-light-secondary text-white font-label text-label-lg hover:opacity-90">
+          <p data-recovery-message role="status" aria-live="polite" class="form-message"></p>
+          <button type="submit" data-recovery-submit class="primary-button">
             Send passkey
           </button>
-          <button type="button" data-recovery-back class="text-light-secondary font-label text-label-md underline">
+          <button type="button" data-recovery-back class="text-button mode-toggle">
             Back to sign in
           </button>
         </form>
 
-        <button type="button" data-action="sign-out" hidden class="self-start text-light-secondary font-label text-label-md underline">
+        <button type="button" data-action="sign-out" hidden class="text-button sign-out-button">
           Sign out
         </button>
       </section>
