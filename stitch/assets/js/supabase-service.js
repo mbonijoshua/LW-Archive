@@ -80,6 +80,8 @@
 
   async function deleteAssembly(id) {
     requireAssemblyId(id);
+    const user = await window.lifeWordAuth.requireUser();
+    if (!user) return;
 
     const { error } = await client
       .from('assemblies')

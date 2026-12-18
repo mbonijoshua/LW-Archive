@@ -54,7 +54,7 @@ function addPhoto(file) {
       year: 'numeric'
     }).format(uploadedAt);
     const grid = document.createElement('div');
-    grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3';
+    grid.className = 'grid grid-cols-4 gap-3';
     group.append(heading, grid);
     document.getElementById('gallery-groups').prepend(group);
   }
@@ -105,6 +105,28 @@ function filterPhotos() {
   });
 
   document.getElementById('empty-photos').hidden = visible > 0;
+}
+
+function getPhotoDownloadFilename(title) {
+  const safeTitle = title
+    .normalize('NFKD')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'photo';
+  return /\.[a-z0-9]{2,5}$/i.test(safeTitle) ? safeTitle : `${safeTitle}.jpg`;
+}
+
+async function downloadPhoto(url, title) {
+  const response = await fetch(url, { mode: 'cors' });
+  if (!response.ok) throw new Error('Unable to download this photo.');
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = getPhotoDownloadFilename(title);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
 }
 
 document.addEventListener('submit', async (event) => {
@@ -180,6 +202,18 @@ document.addEventListener('click', (event) => {
       document.getElementById('photo-download-link').href = control.dataset.src;
       document.getElementById('photo-modal').showModal();
       break;
+  }
+});
+
+document.getElementById('photo-download-link').addEventListener('click', async (event) => {
+  event.preventDefault();
+  const link = event.currentTarget;
+  const title = document.getElementById('photo-modal-title').textContent;
+  try {
+    await downloadPhoto(link.href, title);
+  } catch (error) {
+    console.error('Unable to download photo.', error);
+    window.alert(error.message || 'Unable to download this photo.');
   }
 });
 

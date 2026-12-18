@@ -36,7 +36,7 @@
     if (signOutButton) signOutButton.hidden = !signedIn;
 
     document.querySelectorAll('.assembly-card-delete').forEach((button) => {
-      button.hidden = !signedIn || button.dataset.ownerId !== currentUser.id;
+      button.hidden = !signedIn;
     });
 
     document.querySelectorAll('[data-auth-continue]').forEach((element) => {

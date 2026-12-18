@@ -22,7 +22,44 @@ function filterVideos() {
     if (show) visible++;
   });
 
+  document.querySelectorAll('.video-group').forEach((group) => {
+    group.hidden = !group.querySelector('.video-card:not([hidden])');
+  });
   document.getElementById('empty-videos').hidden = visible > 0;
+}
+
+function createVideoGroup(uploadedAt, dateKey) {
+  const group = document.createElement('section');
+  group.className = 'video-group flex flex-col gap-3';
+  group.dataset.uploadDate = dateKey;
+  const heading = document.createElement('h2');
+  heading.className = 'font-title text-title-md text-light-on-surface tabular-nums';
+  heading.textContent = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  }).format(uploadedAt);
+  const grid = document.createElement('div');
+  grid.className = 'grid grid-cols-4 gap-4 items-stretch';
+  group.append(heading, grid);
+
+  const container = document.getElementById('video-groups');
+  const groups = Array.from(container.querySelectorAll('.video-group'));
+  const nextGroup = groups.find((candidate) => {
+    return candidate.dataset.uploadDate < dateKey;
+  });
+  container.insertBefore(group, nextGroup || null);
+  return group;
+}
+
+function addVideoToDateGroup(card, uploadedAt, dateKey) {
+  dateKey = dateKey || uploadedAt.toISOString().slice(0, 10);
+  card.dataset.uploadDate = dateKey;
+  let group = Array.from(document.querySelectorAll('.video-group')).find(
+    (candidate) => candidate.dataset.uploadDate === dateKey
+  );
+  if (!group) group = createVideoGroup(uploadedAt, dateKey);
+  group.querySelector('div').prepend(card);
 }
 
 function addVideo(file) {
@@ -43,6 +80,11 @@ function addVideo(file) {
   video.preload = 'metadata';
   video.src = file.publicUrl;
   video.setAttribute('aria-label', file.title);
+  video.dataset.title = file.title;
+  video.dataset.date = displayDate;
+  video.addEventListener('click', () => {
+    openVideoModal(file.publicUrl, file.title, displayDate);
+  });
   const body = document.createElement('div');
   body.className = 'p-5 flex flex-col gap-1';
   const title = document.createElement('h2');
@@ -51,14 +93,9 @@ function addVideo(file) {
   const meta = document.createElement('p');
   meta.className = 'font-body text-body-sm text-light-on-surface-variant tabular-nums';
   meta.textContent = `Uploaded ${displayDate}`;
-  const link = document.createElement('a');
-  link.className = 'mx-5 mb-5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md';
-  link.href = file.publicUrl;
-  link.download = file.title;
-  link.textContent = 'Download';
   body.append(title, meta);
-  card.append(video, body, link);
-  document.getElementById('videos-grid').prepend(card);
+  card.append(video, body);
+  addVideoToDateGroup(card, uploadedAt);
 
   const select = document.getElementById('video-date-filter');
   if (!Array.from(select.options).some((option) => option.value === date)) {
@@ -136,23 +173,33 @@ document.addEventListener('click', (event) => {
       dialog.showModal();
       break;
     case 'close-dialog':
+      if (dialog.id === 'video-modal') stopVideoModal();
       dialog.close();
       break;
     case 'dismiss-confirmation':
       control.parentElement.hidden = true;
       break;
-    case 'open-video':
-      document.getElementById('video-modal-title').textContent =
-        control.dataset.title;
-      document.getElementById('video-modal-date').textContent =
-        `${control.dataset.date} — sample poster only; no video file is available.`;
-      document.getElementById('video-modal-poster').src = control.dataset.src;
-      document.getElementById('video-modal-download').href = control.dataset.src;
-      document.getElementById('video-modal-download').download =
-        control.dataset.title.replace(/[^a-zA-Z0-9._-]+/g, '-') + '.jpg';
-      document.getElementById('video-modal').showModal();
-      break;
   }
 });
+
+function openVideoModal(source, title, date) {
+  const modal = document.getElementById('video-modal');
+  const player = document.getElementById('video-modal-player');
+
+  document.getElementById('video-modal-title').textContent = title;
+  document.getElementById('video-modal-date').textContent = `Uploaded ${date}`;
+  player.src = source;
+  player.load();
+  modal.showModal();
+}
+
+function stopVideoModal() {
+  const player = document.getElementById('video-modal-player');
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+}
+
+document.getElementById('video-modal').addEventListener('close', stopVideoModal);
 
 loadUploadedVideos();

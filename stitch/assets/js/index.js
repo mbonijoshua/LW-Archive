@@ -16,8 +16,10 @@ document.addEventListener('input', (event) => {
     visible + (visible === 1 ? ' registered assembly' : ' registered assemblies');
 });
 
+const assemblyCardTemplate = document.querySelector('.assembly-card-container').cloneNode(true);
+
 function createAssemblyCard(assembly) {
-  const template = document.querySelector('.assembly-card-container');
+  const template = assemblyCardTemplate;
   const container = template.cloneNode(true);
   const card = container.querySelector('.assembly-card');
   container.dataset.assemblyId = assembly.id;
@@ -40,7 +42,7 @@ function createAssemblyCard(assembly) {
   const currentUser = window.lifeWordAuth
     ? window.lifeWordAuth.getCurrentUser()
     : null;
-  deleteButton.hidden = !currentUser || currentUser.id !== assembly.created_by;
+  deleteButton.hidden = !currentUser;
   return container;
 }
 
@@ -48,11 +50,19 @@ async function loadRegisteredAssemblies() {
   const grid = document.getElementById('assemblies-grid');
   const emptyState = document.getElementById('empty-assemblies');
   let assemblies = [];
+  let loadedFromSupabase = false;
   try {
     assemblies = await window.lifeWordSupabaseService.listAssemblies();
+    loadedFromSupabase = true;
   } catch (error) {
     console.error('Unable to load registered assemblies.', error);
     window.alert('Unable to load assemblies from Supabase.');
+  }
+
+  if (loadedFromSupabase) {
+    document.querySelectorAll('.assembly-card-container').forEach((container) => {
+      container.remove();
+    });
   }
 
   assemblies.forEach((assembly) => {
@@ -86,11 +96,6 @@ document.addEventListener('click', async (event) => {
       return;
     }
     if (!user) return;
-    if (control.dataset.ownerId !== user.id) {
-      window.alert('Only the contributor who registered this assembly can delete it.');
-      return;
-    }
-
     const assemblyName = control.dataset.assemblyName;
     if (!window.confirm(`Delete ${assemblyName}? This action cannot be undone.`)) return;
 
