@@ -86,57 +86,35 @@
             </div>
           </label>
         </div>
-        <p id="assembly-count" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2 registered assemblies</p>
+        <p id="assembly-count" class="font-body text-body-md text-light-on-surface-variant tabular-nums">0 registered assemblies</p>
       </section>
 
       <!-- Assemblies Grid -->
       <section aria-label="Registered assemblies">
         <div id="assemblies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- Card 1 -->
-          <div data-assembly-id="santa-assembly" class="assembly-card-container">
-          <a href="stitch/assembly.html" data-assembly="santa assembly santa north-west region" class="assembly-card group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-5 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
-            <header class="flex items-center gap-3.5">
-              <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain shrink-0">
-              <div class="min-w-0">
-                <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-secondary">Santa Assembly</h2>
-                <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1 mt-0.5">
-                  <span class="material-symbols-outlined text-[15px] text-gold" aria-hidden="true">location_on</span>
-                  <span>Santa, North-West Region</span>
-                </p>
-              </div>
-            </header>
-            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
-              <span class="font-label text-label-md text-light-secondary">Open Assembly Portal</span>
-              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+          <template id="assembly-card-template">
+            <div class="assembly-card-container">
+              <a href="stitch/assembly.html" class="assembly-card group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-5 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
+                <header class="flex items-center gap-3.5">
+                  <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain shrink-0">
+                  <div class="min-w-0">
+                    <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-secondary"></h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1 mt-0.5">
+                      <span class="material-symbols-outlined text-[15px] text-gold" aria-hidden="true">location_on</span>
+                      <span></span>
+                    </p>
+                  </div>
+                </header>
+                <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
+                  <span class="font-label text-label-md text-light-secondary">Open Assembly Portal</span>
+                  <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
+                </div>
+              </a>
+              <button type="button" data-action="delete-assembly" aria-label="Delete assembly" class="assembly-card-delete" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true">...</span>
+              </button>
             </div>
-          </a>
-          <button type="button" data-action="delete-assembly" data-assembly-id="santa-assembly" data-assembly-name="Santa Assembly" aria-label="Delete Santa Assembly" class="assembly-card-delete" hidden>
-            <span class="material-symbols-outlined" aria-hidden="true">...</span>
-          </button>
-          </div>
-
-          <!-- Card 2 -->
-          <div data-assembly-id="bamenda-assembly" class="assembly-card-container">
-          <a href="stitch/assembly.html" data-assembly="bamenda assembly bamenda north-west region" class="assembly-card group h-full bg-light-surface-container-lowest border border-blue-border rounded-md p-5 shadow-sm hover:border-light-secondary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors duration-state-change flex flex-col justify-between gap-5">
-            <header class="flex items-center gap-3.5">
-              <img src="assets/images/life-word-logo.png" alt="Life Word Logo" class="w-12 h-12 object-contain shrink-0">
-              <div class="min-w-0">
-                <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-secondary">Bamenda Assembly</h2>
-                <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1 mt-0.5">
-                  <span class="material-symbols-outlined text-[15px] text-gold" aria-hidden="true">location_on</span>
-                  <span>Bamenda, North-West Region</span>
-                </p>
-              </div>
-            </header>
-            <div class="flex items-center justify-between pt-3 border-t border-blue-tint">
-              <span class="font-label text-label-md text-light-secondary">Open Assembly Portal</span>
-              <span class="material-symbols-outlined text-gold text-[18px]" aria-hidden="true">arrow_forward</span>
-            </div>
-          </a>
-          <button type="button" data-action="delete-assembly" data-assembly-id="bamenda-assembly" data-assembly-name="Bamenda Assembly" aria-label="Delete Bamenda Assembly" class="assembly-card-delete" hidden>
-            <span class="material-symbols-outlined" aria-hidden="true">...</span>
-          </button>
-          </div>
+          </template>
 
         <!-- Empty Search State -->
         <div id="empty-assemblies" hidden class="bg-light-surface-container-lowest border border-blue-border rounded-md p-12 text-center flex flex-col items-center gap-3">

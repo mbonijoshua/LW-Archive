@@ -16,7 +16,8 @@ document.addEventListener('input', (event) => {
     visible + (visible === 1 ? ' registered assembly' : ' registered assemblies');
 });
 
-const assemblyCardTemplate = document.querySelector('.assembly-card-container').cloneNode(true);
+const assemblyCardTemplate = document.querySelector('#assembly-card-template').content
+  .querySelector('.assembly-card-container');
 
 function createAssemblyCard(assembly) {
   const template = assemblyCardTemplate;
@@ -78,6 +79,7 @@ async function loadRegisteredAssemblies() {
   const count = document.querySelectorAll('.assembly-card').length;
   document.getElementById('assembly-count').textContent =
     count + (count === 1 ? ' registered assembly' : ' registered assemblies');
+  document.getElementById('empty-assemblies').hidden = count > 0;
 }
 
 loadRegisteredAssemblies();

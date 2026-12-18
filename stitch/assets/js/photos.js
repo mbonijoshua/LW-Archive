@@ -79,7 +79,11 @@ function addPhoto(file) {
 }
 
 async function loadUploadedPhotos() {
-  const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+  const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+  if (!assemblyId) {
+    filterPhotos();
+    return;
+  }
   try {
     const files = await window.lifeWordSupabaseService.listArchiveFiles('photo', assemblyId);
     files.forEach(addPhoto);
@@ -146,7 +150,11 @@ document.addEventListener('submit', async (event) => {
 
   wrap.hidden = false;
   submitButton.disabled = true;
-  const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+  const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+  if (!assemblyId) {
+    window.alert('Select an assembly before uploading photos.');
+    return;
+  }
 
   try {
     const user = await window.lifeWordAuth.requireUser();

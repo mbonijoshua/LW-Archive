@@ -58,36 +58,18 @@ if (portalLinkAssemblyId) {
     }
   });
 
-  const staticPortalAssemblies = {
-    'santa-assembly': {
-      name: 'Santa Assembly',
-      town: 'Santa',
-      division: 'Mezam Division',
-      region: 'North-West'
-    },
-    'bamenda-assembly': {
-      name: 'Bamenda Assembly',
-      town: 'Bamenda',
-      division: 'Mezam Division',
-      region: 'North-West'
-    }
-  };
-
   async function updatePortalBranding() {
-    let assembly = staticPortalAssemblies[portalLinkAssemblyId];
+    let assembly;
+    try {
+      assembly = await window.lifeWordSupabaseService.getAssembly(portalLinkAssemblyId);
+    } catch (error) {
+      console.error('Unable to load portal assembly branding.', error);
+      return;
+    }
 
     if (!assembly) {
-      try {
-        assembly = await window.lifeWordSupabaseService.getAssembly(portalLinkAssemblyId);
-      } catch (error) {
-        console.error('Unable to load portal assembly branding.', error);
-        return;
-      }
-
-      if (!assembly) {
-        console.error(`No assembly found for portal id "${portalLinkAssemblyId}".`);
-        return;
-      }
+      console.error(`No assembly found for portal id "${portalLinkAssemblyId}".`);
+      return;
     }
 
     const name = assembly.name;

@@ -8,40 +8,14 @@ document.addEventListener('click', (event) => {
   if (control.dataset.action === 'close-dialog') dialog.close();
 });
 
-const staticAssemblies = {
-  'santa-assembly': {
-    name: 'Santa Assembly',
-    town: 'Santa',
-    division: 'Mezam Division',
-    region: 'North-West'
-  },
-  'bamenda-assembly': {
-    name: 'Bamenda Assembly',
-    town: 'Bamenda',
-    division: 'Mezam Division',
-    region: 'North-West'
-  }
-};
-
 async function getAssembly() {
   const id = new URLSearchParams(window.location.search).get('assembly');
-  if (!id) return staticAssemblies['santa-assembly'];
-
-  if (staticAssemblies[id]) return staticAssemblies[id];
+  if (!id) return null;
 
   const assembly = await window.lifeWordSupabaseService.getAssembly(id);
   if (assembly) return assembly;
 
-  let assemblies = [];
-  try {
-    assemblies = JSON.parse(localStorage.getItem('life-word-assemblies') || '[]');
-  } catch (error) {
-    console.error('Unable to read saved assemblies.', error);
-    assemblies = [];
-  }
-
-  return assemblies.find((assembly) => assembly.id === id) ||
-    staticAssemblies['santa-assembly'];
+  return null;
 }
 
 async function updateAssemblyPortal() {
@@ -50,8 +24,14 @@ async function updateAssemblyPortal() {
     assembly = await getAssembly();
   } catch (error) {
     console.error('Unable to load assembly.', error);
-    window.alert('Unable to load this assembly. Showing the default assembly instead.');
-    assembly = staticAssemblies['santa-assembly'];
+    window.alert('Unable to load this assembly.');
+    return;
+  }
+
+  if (!assembly) {
+    window.alert('The selected assembly could not be found.');
+    window.location.assign('../index.html');
+    return;
   }
 
   const locationText = `${assembly.town}, ${assembly.division}, ${assembly.region} Region`;

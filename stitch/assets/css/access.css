@@ -1,0 +1,36 @@
+body {
+    margin: 0;
+    padding: 150px;
+    align-items: center;
+    text-align: center;
+}
+
+* {
+    border-style: border-box;
+}
+
+.min-h-screen {
+    width: 100%;
+    border: solid 2px black;
+}
+
+.assembly-logo {
+    width: 200px
+}
+
+.guest-btn {
+    padding: 10px;
+    color: white;
+    background: #0f294a;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer
+}
+
+.guest-btn:hover {
+    opacity: 0.9
+}
+
+.guest-btn:active {
+    opacity: 0.8
+}

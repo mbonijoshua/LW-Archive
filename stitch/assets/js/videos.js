@@ -110,7 +110,11 @@ function addVideo(file) {
 }
 
 async function loadUploadedVideos() {
-  const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+  const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+  if (!assemblyId) {
+    filterVideos();
+    return;
+  }
   try {
     const files = await window.lifeWordSupabaseService.listArchiveFiles('video', assemblyId);
     files.forEach(addVideo);
@@ -142,7 +146,8 @@ document.addEventListener('submit', async (event) => {
   try {
     const user = await window.lifeWordAuth.requireUser();
     if (!user) return;
-    const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+    const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+    if (!assemblyId) throw new Error('Select an assembly before uploading a video.');
     const uploaded = await window.lifeWordSupabaseService.uploadArchiveFile('video', file, title, assemblyId);
     if (!uploaded) return;
     addVideo(uploaded);

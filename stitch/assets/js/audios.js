@@ -71,7 +71,11 @@ function addAudio(file) {
 }
 
 async function loadUploadedAudios() {
-  const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+  const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+  if (!assemblyId) {
+    filterAudios();
+    return;
+  }
   try {
     const files = await window.lifeWordSupabaseService.listArchiveFiles('audio', assemblyId);
     files.forEach(addAudio);
@@ -103,7 +107,8 @@ document.addEventListener('submit', async (event) => {
   try {
     const user = await window.lifeWordAuth.requireUser();
     if (!user) return;
-    const assemblyId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+    const assemblyId = new URLSearchParams(window.location.search).get('assembly');
+    if (!assemblyId) throw new Error('Select an assembly before uploading audio.');
     const uploaded = await window.lifeWordSupabaseService.uploadArchiveFile('audio', file, title, assemblyId);
     if (!uploaded) return;
     addAudio(uploaded);

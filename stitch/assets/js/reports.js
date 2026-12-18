@@ -6,7 +6,7 @@ const reportTemplate = document.getElementById('report-row-template');
 const statusBanner = document.getElementById('report-status');
 const statusMessage = statusBanner.querySelector('p');
 const statusIcon = statusBanner.querySelector('.material-symbols-outlined');
-const portalId = new URLSearchParams(window.location.search).get('assembly') || 'santa-assembly';
+const portalId = new URLSearchParams(window.location.search).get('assembly');
 const storageKey = `life-word-reports-${portalId}`;
 let currentPreviewDate = '';
 let remoteReports = {};
@@ -23,35 +23,6 @@ function showStatus(message, isError) {
 }
 
 function getAssemblyContext() {
-  const staticAssemblies = {
-    'santa-assembly': {
-      name: 'Santa Assembly',
-      assembly: 'SANTA',
-      district: 'NOSO'
-    },
-    'bamenda-assembly': {
-      name: 'Bamenda Assembly',
-      assembly: 'BAMENDA',
-      district: 'MEZAM'
-    }
-  };
-
-  if (staticAssemblies[portalId]) return staticAssemblies[portalId];
-
-  try {
-    const assemblies = JSON.parse(localStorage.getItem('life-word-assemblies') || '[]');
-    const assembly = assemblies.find((item) => item.id === portalId);
-    if (assembly) {
-      return {
-        name: assembly.name,
-        assembly: assembly.name.replace(/\s+assembly$/i, ''),
-        district: assembly.division || assembly.region
-      };
-    }
-  } catch (error) {
-    console.error('Unable to read the assembly portal.', error);
-  }
-
   return null;
 }
 
