@@ -5,6 +5,14 @@
   border-top: 1px solid #ebf1ff;
 }
 
+.inline-flex {
+  color: #fff;
+  background-color: #0f294a;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+}
+
 .audio-row,
 .report-row {
   display: flex;

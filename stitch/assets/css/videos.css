@@ -7,6 +7,14 @@
   align-items: stretch;
 }
 
+.inline-flex {
+  color: #fff;
+  background-color: #0f294a;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+}
+
 .video-card {
   display: flex;
   height: 100%;

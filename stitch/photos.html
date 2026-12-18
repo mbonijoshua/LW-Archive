@@ -95,47 +95,18 @@
           <span class="font-label text-label-md text-light-on-surface">Month</span>
           <select id="photo-month" data-filter="photos" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
             <option value>All Months</option>
-            <option value="November">November</option>
-            <option value="October">October</option>
           </select>
         </label>
         <label class="flex flex-col gap-1.5 min-w-[140px]">
           <span class="font-label text-label-md text-light-on-surface">Year</span>
           <select id="photo-year" data-filter="photos" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-gold/40 focus:outline-none">
             <option value>All Years</option>
-            <option value="2026">2026</option>
           </select>
         </label>
       </section>
 
       <!-- Android Gallery-Inspired Date Groups -->
-      <div id="gallery-groups" class="flex flex-col gap-8">
-        <!-- Date Group 1 -->
-        <section class="photo-group flex flex-col gap-3" data-month="November" data-year="2026">
-          <h2 class="font-title text-title-md text-light-on-surface tabular-nums">24 Nov 2026</h2>
-          <div class="grid grid-cols-4 gap-3">
-            <button type="button" data-action="open-photo" data-src="../assets/images/sunday-morning-congregation.jpg" data-title="Sunday Morning Congregation" data-date="24 Nov 2026" class="group relative aspect-square rounded overflow-hidden bg-light-surface-container-low border border-blue-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-              <img src="../assets/images/sunday-morning-congregation.jpg" alt="Sunday Morning Congregation" class="w-full h-full object-cover">
-            </button>
-            <button type="button" data-action="open-photo" data-src="../assets/images/assembly-choir-ministry.jpg" data-title="Assembly Choir Ministry" data-date="24 Nov 2026" class="group relative aspect-square rounded overflow-hidden bg-light-surface-container-low border border-blue-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-              <img src="../assets/images/assembly-choir-ministry.jpg" alt="Assembly Choir Ministry" class="w-full h-full object-cover">
-            </button>
-          </div>
-        </section>
-
-        <!-- Date Group 2 -->
-        <section class="photo-group flex flex-col gap-3" data-month="October" data-year="2026">
-          <h2 class="font-title text-title-md text-light-on-surface tabular-nums">18 Oct 2026</h2>
-          <div class="grid grid-cols-4 gap-3">
-            <button type="button" data-action="open-photo" data-src="../assets/images/sunday-word-teaching.jpg" data-title="Sunday Word Teaching" data-date="18 Oct 2026" class="group relative aspect-square rounded overflow-hidden bg-light-surface-container-low border border-blue-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-              <img src="../assets/images/sunday-word-teaching.jpg" alt="Sunday Word Teaching" class="w-full h-full object-cover">
-            </button>
-            <button type="button" data-action="open-photo" data-src="../assets/images/youth-study-fellowship.jpg" data-title="Youth Study Fellowship" data-date="18 Oct 2026" class="group relative aspect-square rounded overflow-hidden bg-light-surface-container-low border border-blue-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-              <img src="../assets/images/youth-study-fellowship.jpg" alt="Youth Study Fellowship" class="w-full h-full object-cover">
-            </button>
-          </div>
-        </section>
-      </div>
+      <div id="gallery-groups" class="flex flex-col gap-8"></div>
 
       <!-- Empty State -->
       <div id="empty-photos" hidden class="bg-light-surface-container-lowest border border-blue-border rounded-md p-12 text-center flex flex-col items-center gap-3">
